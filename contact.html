@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Events - Book Event</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">RoyalEvents</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="events.html">Our Events</a></li>
+            <li><a href="contact.html" class="active">Book Now</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h2 class="section-title">Book Your Event</h2>
+        <div class="form-box">
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="Name" required placeholder="Enter your name">
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" name="Phone" required placeholder="Enter your mobile number">
+                </div>
+
+                <div class="form-group">
+                    <label>Event Type</label>
+                    <select name="EventType" required>
+                        <option value="Birthday Party">Birthday Party</option>
+                        <option value="Wedding">Wedding / Reception</option>
+                        <option value="Small Gathering">Small Gathering</option>
+                        <option value="Corporate Event">Corporate Event</option>
+                        <option value="Baby Shower">Baby Shower</option>
+                        <option value="Other">Other Function</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Event Date</label>
+                    <input type="date" name="EventDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Estimated Guests</label>
+                    <input type="number" name="Guests" required placeholder="e.g., 50">
+                </div>
+
+                <div class="form-group">
+                    <label>Additional Requirements</label>
+                    <textarea name="Message" rows="3" placeholder="Tell us about venue, theme, etc."></textarea>
+                </div>
+
+                <button type="submit" class="btn" id="submitBtn" style="width: 100%;">Submit Booking</button>
+            </form>
+            <p id="statusMsg" style="margin-top: 15px; text-align: center; font-weight: bold;"></p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 RoyalEvents Management. College Project.</p>
+    </footer>
+
+    <script>
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbzeNgOHMpnzUq4LXqJufzq3hSo1rz_hU50-RbLehoLoCWXaNODEdh5dCsnJanveBMep/exec';
+        const form = document.getElementById('bookingForm');
+        const statusMsg = document.getElementById('statusMsg');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Saving...';
+
+            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+                .then(response => {
+                    statusMsg.style.color = 'green';
+                    statusMsg.innerText = 'Booking Confirmed! Your details are saved in our records.';
+                    form.reset();
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = 'Submit Booking';
+                })
+                .catch(error => {
+                    statusMsg.style.color = 'red';
+                    statusMsg.innerText = 'Error! Something went wrong. Check your Script URL.';
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = 'Submit Booking';
+                });
+        });
+    </script>
+
+</body>
+</html>
